@@ -346,3 +346,15 @@ body[data-christa-preview] .client-edition-footer { background: #fff; color: var
   .services-page h1 { font-size: 2rem; }
   .service-card h2 { font-size: 1.35rem; }
 }
+
+/* Christa's evening photograph remains visible beneath ARRIVE on phones too. */
+body[data-christa-preview] .route-sticky .word { background-image: url('images/christa-ayuntamiento-evening-800.webp'); }
+body[data-christa-preview] .route-sticky figure img { display: block; height: auto; aspect-ratio: 2 / 1; }
+body[data-christa-preview] .route-sticky figcaption { font-size: 14px; line-height: 1.5; letter-spacing: .04em; }
+@media (max-width: 939px) {
+  body[data-christa-preview] .route-diagram { display: block; }
+  body[data-christa-preview] .route-sticky { position: static; }
+  body[data-christa-preview] .route-sticky .word { font-size: clamp(42px, 12vw, 64px); color: var(--sun-orange); -webkit-text-fill-color: currentColor; background: none; }
+  body[data-christa-preview] .route-line-svg { display: none; }
+  body[data-christa-preview] .route-sticky figure { margin-top: 1rem; }
+}

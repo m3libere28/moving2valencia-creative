@@ -130,3 +130,14 @@
   .service-guide-person img { width: 80px; height: 100px; flex-basis: 80px; }
   .service-guide-person .service-eyebrow { font-size: 14px; }
 }
+
+/* Preserve the complete map, terrace and family compositions Christa selected. */
+.services-header-photo--home .services-image-frame,
+.services-header-photo--school .services-image-frame,
+.services-header-photo--packages .services-image-frame { aspect-ratio: 3 / 2; }
+.services-header-photo--map .services-image-frame { aspect-ratio: auto; border: 1px solid var(--sun-line); border-radius: .75rem; background: #fff; }
+.services-detail-page .services-header-photo--map .services-image-frame img { height: auto; object-fit: contain; }
+.services-header-photo--map figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
+.services-header-photo--school img { object-position: 50% 50%; }
+.services-header-photo--packages img { object-position: 50% 50%; }
+.services-header-photo--passports img { object-position: 50% 45%; }
