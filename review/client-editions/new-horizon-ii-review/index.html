@@ -1168,7 +1168,7 @@ html.splash-on #m2vSplash{display:block}
 })();
 </script>
 <!-- ============ SPLASH · Valencia Arrivals (see <head> gate) ============ -->
-<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="../client-import.css"><script src="../../jury-shell.js" defer></script><script src="../client-import.js" defer></script><script src="../../jury-audit.js" defer></script><link rel="stylesheet" href="christa.css?v=coastal-dissolve"></head><body data-client-edition="new-horizon-ii" data-christa-preview><div id="m2vSplash"><div class="sp-stage" id="spStage" role="region" aria-label="Welcome to Moving2Valencia">
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="../client-import.css"><script src="../../jury-shell.js" defer></script><script src="../client-import.js" defer></script><script src="../../jury-audit.js" defer></script><link rel="stylesheet" href="christa.css?v=christa-december"></head><body data-client-edition="new-horizon-ii" data-christa-preview><div id="m2vSplash"><div class="sp-stage" id="spStage" role="region" aria-label="Welcome to Moving2Valencia">
   <div class="sp-world" id="spWorld">
     <div class="sp-sky" id="spSky">
       <div class="sp-glow" id="spGlow"></div>
@@ -1202,7 +1202,7 @@ html.splash-on #m2vSplash{display:block}
   </div>
 
   <div class="sp-top">
-    <div class="sp-brand"><img class="christa-brand" src="r5-bold-gaps.svg?v=marked-crossings" width="720" height="409" alt="Moving2Valencia · Relocation Support"></div>
+    <div class="sp-brand"><img class="christa-brand" src="r5-bold-gaps.svg?v=christa-december" width="720" height="409" alt="Moving2Valencia · Relocation Support"></div>
     <button class="sp-ghost" id="spSkip" type="button">Skip intro</button>
   </div>
 
@@ -1234,7 +1234,7 @@ html.splash-on #m2vSplash{display:block}
 
 <header class="topbar" id="topbar">
   <a class="brand" href="#top" aria-label="Moving2Valencia Relocation Support — back to top">
-    <img class="christa-brand" src="r5-bold-gaps.svg?v=marked-crossings" width="720" height="409" alt="Moving2Valencia · Relocation Support">
+    <img class="christa-brand" src="r5-bold-gaps.svg?v=christa-december" width="720" height="409" alt="Moving2Valencia · Relocation Support">
   </a>
   <nav class="topnav" aria-label="Chapters">
     <a href="services/index.html">Services</a>
@@ -1248,7 +1248,7 @@ html.splash-on #m2vSplash{display:block}
   <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">
     <span class="dot" aria-hidden="true"></span><span class="motion-glyph" aria-hidden="true"></span><span id="motionLabel">Motion on</span>
   </button>
-  <a class="btn btn-terra btn-small" href="#start">Send an enquiry</a>
+  <a class="btn btn-terra btn-small" href="#start">Get in touch</a>
 </header>
 
 <main id="top">
@@ -1275,7 +1275,7 @@ html.splash-on #m2vSplash{display:block}
           <span class="hero-about-arrow" aria-hidden="true">↓</span>
         </a>
         <div class="hero-cta">
-          <a class="btn btn-terra" href="#start">Send an enquiry</a>
+          <a class="btn btn-terra" href="#start">Get in touch</a>
           <a class="btn btn-ghost" href="services/index.html">Explore services</a>
           <a class="hero-reviews" href="#reviews">Google reviews <span aria-hidden="true">↓</span></a>
         </div>
@@ -1655,7 +1655,7 @@ html.splash-on #m2vSplash{display:block}
           <p class="plan-empty" id="planEmpty">Select the services you’re interested in to build a list for Christa.</p>
           <ol class="plan-list" id="planListOut"></ol>
           <div class="plan-actions">
-            <button type="button" class="btn btn-terra" id="planToDraft" disabled>Add these to my email draft</button>
+            <button type="button" class="btn btn-terra" id="planToDraft" disabled>Add these to my message</button>
             <button type="button" class="btn-ghost-light" id="planClear">Start over</button>
           </div>
           <p class="plan-status" id="planStatus" role="status"></p>
@@ -1843,29 +1843,41 @@ html.splash-on #m2vSplash{display:block}
         <div>
           <p class="lede" style="margin:0">Tell Christa a little about your move and what you need help with. She’ll reply personally with information on the services that fit and what they cost.</p>
           <ol class="next-steps">
-            <li><span class="n">One —</span><p><b>You prepare a short email</b> using the form here, or write directly. A few lines about who's moving and what you're dreaming of is plenty.</p></li>
+            <li><span class="n">One —</span><p><b>Tell Christa about your move.</b> Use the contact form, email or WhatsApp. A few lines about who’s moving and what you need help with is plenty.</p></li>
             <li><span class="n">Two —</span><p><b>Christa replies with information and fees.</b> If you’d like to go ahead, you can then arrange a call.</p></li>
             <li><span class="n">Three —</span><p><b>You map the route together</b> — which help you need, in what order — and decide, unhurried, whether to begin.</p></li>
           </ol>
         </div>
         <div class="contact-card">
-          <h3>Prepare your first email</h3>
-          <p>This prepares a draft in your own email app, addressed to Christa. Nothing is sent until you press send there.</p>
-          <form id="draftForm">
+          <h3>Get in touch</h3>
+          <p>Tell me a little about your plans. I’ll reply personally with information about the support that fits your move.</p>
+          <form id="contactForm" aria-describedby="contact-preview-note">
             <div class="field">
               <label for="fName">Your name</label>
-              <input id="fName" name="name" type="text" autocomplete="name" required />
+              <input id="fName" name="name" type="text" autocomplete="name" maxlength="100" required />
+            </div>
+            <div class="field">
+              <label for="fEmail">Your email</label>
+              <input id="fEmail" name="email" type="email" autocomplete="email" maxlength="254" required />
             </div>
             <div class="field">
               <label for="fAbout">Who's moving, and when are you hoping to?</label>
-              <input id="fAbout" name="about" type="text" placeholder="e.g. Two adults and a 7-year-old, hoping for spring" />
+              <input id="fAbout" name="about" type="text" maxlength="250" placeholder="e.g. Two adults and a 7-year-old, hoping for spring" />
             </div>
             <div class="field">
               <label for="fMsg">What would you like help with?</label>
-              <textarea id="fMsg" name="message" placeholder="A few lines is plenty — the conversation does the rest."></textarea>
+              <textarea id="fMsg" name="message" maxlength="4000" required placeholder="A few lines about your plans and the support you’re looking for."></textarea>
             </div>
-            <button class="btn btn-terra" type="submit">Prepare email draft</button>
-            <p class="fineprint" style="margin:14px 0 0">Opens your email app with the draft addressed to info@moving2valencia.eu. No data is stored or sent by this page.</p>
+            <button class="btn btn-terra" type="submit">Preview message</button>
+            <p class="fineprint contact-preview-note" id="contact-preview-note">Preview only. At launch, this form will deliver to info@moving2valencia.eu through the existing WordPress email service.</p>
+            <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+            <div class="contact-message-preview" id="contact-message-preview" hidden>
+              <h4>Your message preview</h4>
+              <p id="contact-preview-from"></p>
+              <p id="contact-preview-about"></p>
+              <p id="contact-preview-message"></p>
+            </div>
+            <noscript><p>This form preview needs JavaScript. You can contact Christa by email or WhatsApp below.</p></noscript>
           </form>
           <div class="direct">
             <span>Prefer to write directly?</span>
@@ -1931,7 +1943,7 @@ html.splash-on #m2vSplash{display:block}
 <script>
 /* page scripts: straight away normally; while the opening plays they follow once it has started, so its fonts load first */
 (function(){
-  var L = ["../new-horizon-ii/js/ScrollTrigger.min.js", "../new-horizon-ii/js/SplitText.min.js", "../new-horizon-ii/js/lenis.min.js", "christa-site.js?v=sea-reveal"], root = document.documentElement, done = false;
+  var L = ["../new-horizon-ii/js/ScrollTrigger.min.js", "../new-horizon-ii/js/SplitText.min.js", "../new-horizon-ii/js/lenis.min.js", "christa-site.js?v=christa-december"], root = document.documentElement, done = false;
   function go(){ if (done) return; done = true; L.forEach(function(src){ var s = document.createElement("script"); s.src = src; s.async = false; document.body.appendChild(s); }); }
   if (root.classList.contains("splash-on")) {
     var t = setInterval(function(){ if (window.__m2vSplashBooted || !root.classList.contains("splash-on")) { clearInterval(t); go(); } }, 100);

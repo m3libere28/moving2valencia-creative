@@ -388,7 +388,7 @@
       var existing = msg.value.trim();
       msg.value = existing ? existing + "\n" + line : line;
     }
-    if (planStatus) planStatus.textContent = "Added to the email draft below — scroll down, add your name, and prepare the draft when you're ready.";
+    if (planStatus) planStatus.textContent = "Added to your message below. Add your contact details and tell Christa a little about your plans.";
     var start = document.getElementById("start");
     function focusMessage(){ if (msg) msg.focus({ preventScroll: true }); }
     if (start && lenis && !motionOff){
@@ -453,8 +453,22 @@
     });
   }
 
-  /* ---------- Email draft form (mailto — labelled as a draft) ---------- */
-  document.getElementById("draftForm").addEventListener("submit", function(e){e.preventDefault();window.juryPrepareDraft(e.currentTarget);});
+  /* The review form previews messages until WordPress delivery is connected at launch. */
+  const contactForm = document.getElementById("contactForm");
+  contactForm.querySelectorAll("[required]").forEach(function(field){
+    field.addEventListener("input", function(){
+      field.setCustomValidity(field.value.trim() ? "" : "Please complete this field.");
+    });
+  });
+  contactForm.addEventListener("submit", function(event){
+    event.preventDefault();
+    const data = new FormData(contactForm);
+    document.getElementById("contact-preview-from").textContent = data.get("name").trim() + " · " + data.get("email").trim();
+    document.getElementById("contact-preview-about").textContent = data.get("about").trim();
+    document.getElementById("contact-preview-message").textContent = data.get("message").trim();
+    document.getElementById("contact-message-preview").hidden = false;
+    document.getElementById("contact-status").textContent = "Your preview is ready below. Message delivery will be connected at launch. You can use email or WhatsApp to contact Christa today.";
+  });
 
   /* ---------- Ken Burns fallback (9.5, item 2) ----------
      No verifiable licensed Valencia video file could be sourced at build
@@ -576,7 +590,7 @@
   /* Magnetic CTAs — pointer pulls, release settles back. */
   function wireMagnetic(){
     if (!window.matchMedia || !matchMedia("(pointer: fine)").matches || !window.gsap) return;
-    document.querySelectorAll(".hero-cta .btn, .topbar .btn, #draftForm .btn").forEach(function(btn){
+    document.querySelectorAll(".hero-cta .btn, .topbar .btn, #contactForm .btn").forEach(function(btn){
       if (btn._magWired) return; btn._magWired = true;
       btn.classList.add("magnetic");
       var qx = gsap.quickTo(btn, "x", { duration: 0.4, ease: "power3" });
