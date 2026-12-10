@@ -1,0 +1,132 @@
+/* Photograph-led service pages, with Christa's original service copy. */
+.services-detail-page { font-size: 18px; }
+.services-detail-page .services-header { background: #fff; }
+.services-detail-page .services-heading {
+  background: #fff;
+  padding-block: clamp(1.7rem, 4vw, 3.8rem) clamp(2rem, 4vw, 3.5rem);
+}
+.services-detail-page .services-heading > .services-shell {
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.services-heading-copy { min-width: 0; }
+.services-detail-page .services-breadcrumb { margin-bottom: clamp(1.2rem, 3vw, 2.6rem); font-size: 16px; }
+.services-detail-page .services-breadcrumb a::before { content: '←'; margin-right: .55rem; text-decoration: none; }
+.service-eyebrow { margin: 0 0 .85rem; color: var(--sun-orange-deep); font: 650 14px/1.5 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.services-detail-page .services-heading h1 {
+  max-width: 17ch;
+  font-size: clamp(2.75rem, 5.1vw, 4.65rem);
+  line-height: 1.03;
+  letter-spacing: -.05em;
+}
+.services-detail-page .services-heading h1 em { margin-top: .13em; font-size: .79em; font-style: italic; line-height: 1.15; }
+.services-detail-page.service-formalities .services-heading h1 { font-size: clamp(2.3rem, 4.25vw, 3.8rem); }
+.services-detail-page .services-lede { max-width: 40ch; margin-top: 1.35rem; font-size: clamp(1.1rem, 1.5vw, 1.25rem); line-height: 1.65; }
+.service-highlights { display: flex; flex-wrap: wrap; gap: .35rem 1rem; list-style: none; margin: 1.35rem 0 1rem; padding: 0; }
+.service-highlights li { display: flex; align-items: baseline; gap: .4rem; color: var(--sun-muted); font-size: 15px; line-height: 1.65; }
+.service-highlights li::before { content: '•'; color: var(--sun-orange); }
+.services-read-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; font-size: 16px; font-weight: 650; text-decoration-thickness: 1px; }
+.services-detail-page .services-header-photo { position: relative; }
+.services-image-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 1.04;
+  border-radius: clamp(2rem, 5vw, 4.5rem) 1.1rem 1.1rem 1.1rem;
+  background: var(--sun-tint);
+  box-shadow: 0 22px 40px -28px #5a35145c;
+}
+.services-detail-page .services-image-frame img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 0; }
+.services-image-label {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 1.2rem;
+  right: 1.2rem;
+  width: fit-content;
+  max-width: calc(100% - 2.4rem);
+  padding: .65rem 1rem;
+  color: var(--sun-ink);
+  background: #fffffff5;
+  border-radius: .6rem;
+  font: 500 clamp(1.05rem, 1.5vw, 1.25rem)/1.4 'Services Fraunces', Georgia, serif;
+}
+.services-detail-page .services-header-photo figcaption { margin-top: 1rem; color: var(--sun-muted); font-size: 14px; }
+.service-page-nav { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 2rem; padding-block: .7rem; border-top: 1px solid var(--sun-line); border-bottom: 1px solid var(--sun-line); }
+.service-page-nav > span { margin-right: auto; color: var(--sun-muted); font-size: 14px; font-weight: 650; }
+.service-page-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sun-ink); font-size: 16px; text-decoration: none; }
+.service-page-nav a:hover { color: var(--sun-orange-deep); text-decoration: underline; }
+.services-detail-page .services-detail { grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(2rem, 5vw, 4.5rem); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.services-detail-page .services-prose { min-width: 0; max-width: none; font-size: 18px; line-height: 1.8; }
+.services-prose section[id], .services-prose [id], #service-next { scroll-margin-top: 1.5rem; }
+.services-detail-page .services-prose p { max-width: 68ch; margin-bottom: 1.15rem; }
+.services-detail-page .services-prose h2 { margin-top: 0; margin-bottom: 1.4rem; font-size: clamp(1.9rem, 3.1vw, 2.7rem); line-height: 1.13; letter-spacing: -.035em; }
+.service-overview { padding-bottom: 2rem; }
+.service-overview h2 + p { font-size: 1.12em; line-height: 1.7; color: var(--sun-ink); }
+.services-detail-page .service-overview > .service-eyebrow { margin-bottom: .85rem; }
+.service-content-section { padding-top: 2.5rem; padding-bottom: 1.5rem; border-top: 1px solid var(--sun-line); }
+.services-detail-page .services-callout { padding: 1.35rem 1.5rem; margin-block: 1.8rem; border-left: 3px solid var(--sun-orange); border-radius: 0 .8rem .8rem 0; background: #fff9e8; font-size: 1.08em; }
+.service-content-section > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6rem; list-style: none; margin: 1.5rem 0; padding: 0; }
+.service-content-section > ul > li { position: relative; margin: 0; padding: 1rem 0 1rem 1.7rem; border-top: 1px solid var(--sun-line); font-size: 17px; line-height: 1.65; }
+.service-content-section > ul > li::before { content: '✓'; position: absolute; top: 1.05rem; left: 0; color: var(--sun-orange-deep); font-size: 16px; font-weight: 750; }
+.services-rail { position: sticky; top: 1.5rem; align-self: start; min-width: 0; }
+.service-guide-card { margin-bottom: 1.3rem; padding: 1.3rem; border: 1px solid #eddfc7; border-radius: 1rem; background: #fffbf1; }
+.service-guide-person { display: flex; align-items: center; gap: .9rem; margin-bottom: 1rem; }
+.service-guide-person img { flex: 0 0 70px; width: 70px; height: 88px; object-fit: cover; object-position: 50% 15%; border-radius: 2.5rem 2.5rem .5rem .5rem; }
+.service-guide-person .service-eyebrow { margin-bottom: .35rem; font-size: 14px; letter-spacing: .04em; }
+.services-detail-page .service-guide-person h2 { margin: 0; font-size: 1.5rem; }
+.service-guide-card > p { font-size: 16px; line-height: 1.65; }
+.service-guide-card > .services-button { display: flex; margin-top: 1.1rem; font-size: 16px; }
+.service-guide-story { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: .4rem; font-size: 15px; }
+.services-detail-page .services-sibling { position: static; padding: 1.15rem; border-radius: 1rem; background: #fff; }
+.services-detail-page .services-sibling > p { padding: .2rem .4rem .5rem; font-size: 16px; }
+.services-detail-page .services-sibling ul { margin-top: .25rem; }
+.services-detail-page .services-sibling li + li { border-top: 1px solid #f1ede7; }
+.services-detail-page .services-sibling a { min-height: 48px; padding: .65rem .6rem; font-size: 16px; line-height: 1.45; text-decoration: none; border-radius: .4rem; }
+.services-detail-page .services-sibling a:hover { background: var(--sun-tint); }
+.services-detail-page .services-sibling a[aria-current=page] { background: var(--sun-yellow); color: var(--sun-orange-deep); }
+.services-detail-page .services-next { display: block; margin-top: 2.5rem; padding: clamp(1.4rem, 3vw, 2rem); background: #fff9e8; border: 1px solid #eddfc7; border-radius: 1rem; }
+.services-detail-page .services-next h2 { margin-bottom: .85rem; font-size: clamp(1.8rem, 2.5vw, 2.2rem); }
+.services-detail-page .services-next .service-eyebrow { margin-bottom: .75rem; }
+.services-next-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.4rem; margin-top: 1.4rem; }
+.services-next-actions > a { display: inline-flex; align-items: center; min-height: 46px; font-size: 16px; }
+.services-package-stack { display: grid; gap: 1.4rem; margin-block: .5rem 2.8rem; }
+.services-detail-page .services-package { margin: 0; padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid var(--sun-line); border-radius: 1rem; background: #fff; }
+.services-detail-page .services-package:nth-child(3) { border-top: 3px solid var(--sun-orange); background: #fffbef; }
+.services-detail-page .services-package h2 { font-size: clamp(1.7rem, 2.5vw, 2rem); }
+.services-detail-page .services-package li { margin-bottom: .9rem; line-height: 1.65; }
+.services-detail-page .services-package li:last-child { margin-bottom: 0; }
+.services-detail-page .services-footer { background: #fffbf3; }
+@media (prefers-reduced-motion: no-preference) {
+  .services-image-frame { animation: service-photo-arrive .7s ease-out both; }
+  .services-image-frame img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  @media (hover: hover) { .services-image-frame:hover img { transform: scale(1.025); } }
+}
+@keyframes service-photo-arrive { from { opacity: .8; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 1050px) and (min-width: 801px) {
+  .services-detail-page .services-heading h1 { font-size: 3.7rem; }
+  .services-detail-page.service-formalities .services-heading h1 { font-size: 3rem; }
+  .services-detail-page .services-detail { grid-template-columns: minmax(0, 1fr) 250px; gap: 2rem; }
+  .service-content-section > ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 800px) {
+  .services-detail-page .services-heading > .services-shell { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .services-detail-page .services-heading h1 { max-width: 20ch; font-size: clamp(2.6rem, 8vw, 3.8rem); }
+  .services-detail-page.service-formalities .services-heading h1 { font-size: clamp(2.3rem, 7vw, 3.3rem); }
+  .services-detail-page .services-breadcrumb { margin-bottom: 1.4rem; }
+  .service-highlights { margin-bottom: 0; }
+  .services-read-link { display: none; }
+  .services-image-frame { aspect-ratio: 4 / 3; border-radius: 2.5rem .85rem .85rem .85rem; }
+  .services-image-label { left: .85rem; right: .85rem; bottom: .85rem; max-width: calc(100% - 1.7rem); padding: .5rem .8rem; font-size: 17px; }
+  .service-page-nav { gap: .2rem 1.4rem; }
+  .service-page-nav > span { flex-basis: 100%; }
+  .services-detail-page .services-detail { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .services-rail { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .service-guide-card { margin-bottom: 0; }
+}
+@media (max-width: 600px) {
+  .service-content-section > ul, .services-rail { grid-template-columns: minmax(0, 1fr); }
+  .service-highlights { gap: .25rem .85rem; }
+  .service-content-section { padding-top: 2rem; }
+  .service-guide-person img { width: 80px; height: 100px; flex-basis: 80px; }
+  .service-guide-person .service-eyebrow { font-size: 14px; }
+}
