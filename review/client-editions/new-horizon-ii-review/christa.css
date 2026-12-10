@@ -258,12 +258,15 @@ body[data-christa-preview] .client-edition-footer { background: #fff; color: var
 .services-header-photo img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 5rem 5rem .5rem .5rem;
 }
 .services-header-photo figcaption { margin-top: .55rem; font-size: .82rem; line-height: 1.5; color: var(--sun-muted); }
 .services-header-photo figcaption a { text-decoration-thickness: 1px; }
+.services-header-photo--school img { object-position: 50% 70%; }
+.services-header-photo--packages img { object-position: 65% 35%; }
 .services-breadcrumb { margin: 0 0 .8rem; font-size: .92rem; font-weight: 650; }
 .services-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
 .services-page h1 { margin: 0; max-width: 19ch; font-size: clamp(2.5rem, 5vw, 4.4rem); letter-spacing: -.045em; }
@@ -322,6 +325,7 @@ body[data-christa-preview] .client-edition-footer { background: #fff; color: var
   .services-intro { grid-template-columns: 1fr; }
   .services-heading > .services-shell { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
   .services-header-photo img { aspect-ratio: 16 / 8; border-radius: 3rem 3rem .5rem .5rem; }
+  .services-header-photo--home img { aspect-ratio: 4 / 3; }
   .services-photo img { aspect-ratio: 16 / 9; border-radius: 3rem 3rem .5rem .5rem; }
   .service-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .services-detail { grid-template-columns: minmax(0, 1fr); }
