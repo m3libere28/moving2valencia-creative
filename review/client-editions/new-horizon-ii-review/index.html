@@ -999,7 +999,8 @@
 
 /* ===== SPLASH · "Valencia Arrivals" — replays on refresh in front of the hero ===== */
 #m2vSplash{display:none}
-html.splash-on body > :not(#m2vSplash){display:none !important}
+html{scrollbar-gutter:stable}
+html.splash-on:not(.splash-preparing) body > :not(#m2vSplash){display:none !important}
 html.splash-on .marquee-track, html.splash-on .kenburns img{animation-play-state:paused !important}
 html.splash-on, html.splash-on body{overflow:hidden}
 html.splash-on #m2vSplash{display:block}
@@ -1939,11 +1940,11 @@ html.splash-on #m2vSplash{display:block}
 </footer>
 
 <script src="../new-horizon-ii/js/gsap.min.js" defer data-inline></script>
-<script src="christa-splash.js?v=replay" defer data-inline></script>
+<script src="christa-splash.js?v=stable-scroll-handoff" defer data-inline></script>
 <script>
 /* page scripts: straight away normally; while the opening plays they follow once it has started, so its fonts load first */
 (function(){
-  var L = ["../new-horizon-ii/js/ScrollTrigger.min.js", "../new-horizon-ii/js/SplitText.min.js", "../new-horizon-ii/js/lenis.min.js", "christa-site.js?v=christa-december"], root = document.documentElement, done = false;
+  var L = ["../new-horizon-ii/js/ScrollTrigger.min.js", "../new-horizon-ii/js/SplitText.min.js", "../new-horizon-ii/js/lenis.min.js", "christa-site.js?v=stable-scroll-handoff"], root = document.documentElement, done = false;
   function go(){ if (done) return; done = true; L.forEach(function(src){ var s = document.createElement("script"); s.src = src; s.async = false; document.body.appendChild(s); }); }
   if (root.classList.contains("splash-on")) {
     var t = setInterval(function(){ if (window.__m2vSplashBooted || !root.classList.contains("splash-on")) { clearInterval(t); go(); } }, 100);

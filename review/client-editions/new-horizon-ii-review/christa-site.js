@@ -761,10 +761,11 @@
   function buildMotion(){
     if (!window.gsap || !window.ScrollTrigger) return;
     gsap.registerPlugin(ScrollTrigger);
-    var isDesktop = window.matchMedia("(min-width: 900px)").matches;
+    var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var isDesktop = finePointer && window.matchMedia("(min-width: 900px)").matches;
 
     /* Lenis — the single scroll engine; ScrollTrigger reads from it */
-    if (window.Lenis && !lenis){
+    if (window.Lenis && finePointer && !lenis){
       lenis = new Lenis({ duration: 1.15, smoothWheel: true });
       lenis.on("scroll", ScrollTrigger.update);
       if (!lenisWired){ gsap.ticker.add(lenisRaf); gsap.ticker.lagSmoothing(0); lenisWired = true; }
@@ -1002,17 +1003,31 @@
     document.body.classList.add("motion-off");
     toggle.setAttribute("aria-pressed", "true");
     label.textContent = "Motion off";
+    window.__m2vPageReady = true;
   } else if (document.fonts && document.fonts.ready){
     /* Split lines only once the variable font is in, so masks measure true */
-    document.fonts.ready.then(function(){ whenSplashGone(function(){ if (!motionOff) buildMotion(); }); });
+    document.fonts.ready.then(function(){ whenPageMeasurable(prepareMotion); });
   } else {
-    whenSplashGone(buildMotion);
+    whenPageMeasurable(prepareMotion);
   }
-  /* the splash covers the page: scroll scenes are measured and built once it has gone */
-  function whenSplashGone(fn){
+  function prepareMotion(){
+    if (!motionOff) buildMotion();
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+    window.__m2vPageReady = true;
+  }
+  /* Build while the splash still covers the page; the observer also handles the failure fallback. */
+  function whenPageMeasurable(fn){
     var r = document.documentElement;
-    if (!r.classList.contains("splash-on")) { fn(); return; }
-    var iv = setInterval(function(){ if (!r.classList.contains("splash-on")) { clearInterval(iv); requestAnimationFrame(fn); } }, 100);
+    function ready(){ return !r.classList.contains("splash-on") || r.classList.contains("splash-preparing"); }
+    if (ready()) { fn(); return; }
+    var observer = new MutationObserver(run);
+    function run(){
+      if (!ready()) return;
+      observer.disconnect(); window.removeEventListener("m2v:prepare", run);
+      fn();
+    }
+    observer.observe(r, { attributes:true, attributeFilter:["class"] });
+    window.addEventListener("m2v:prepare", run);
   }
 
   function initCitySea(){
@@ -1048,5 +1063,5 @@
       observer.observe(stage);
     }, function(){ /* The city image remains available if the coast fails to load. */ });
   }
-  whenSplashGone(initCitySea);
+  whenPageMeasurable(initCitySea);
 })();

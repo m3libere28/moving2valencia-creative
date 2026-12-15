@@ -270,21 +270,33 @@
       .to(k, { v:1, duration:1.25, ease:"expo.inOut", onUpdate:function(){ portal.style.clipPath = archClip(k.v); } }, .75)
       .to(world, { scale:1.12, duration:1.4, ease:"expo.inOut" }, .7);
   }
-  /* hand over to the page: fade the splash, wake the deferred hero shader, remove the splash */
+  /* Measure the page behind the opaque splash before fading or unlocking scroll. */
   function leave(fast){
     if (state === "gone") return;
     state = "gone"; runId++;
     if (tl) { tl.kill(); tl = null; }
     try { window.scrollTo({top:0, left:0, behavior:"instant"}); } catch (e) {}
-    host.style.transition = "opacity " + (fast ? ".45s" : ".8s") + " ease";
-    host.classList.add("sp-leaving");
-    setTimeout(finish, fast ? 470 : 830);
+    root.classList.add("splash-preparing");
+    window.dispatchEvent(new Event("m2v:prepare"));
+    var started = performance.now();
+    function revealWhenReady(){
+      if (!window.__m2vPageReady && performance.now() - started < 1500){
+        requestAnimationFrame(revealWhenReady); return;
+      }
+      if (window.__m2vAfterIntro){ var f = window.__m2vAfterIntro; window.__m2vAfterIntro = null; f(); }
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        host.style.transition = "opacity " + (fast ? ".45s" : ".8s") + " ease";
+        host.classList.add("sp-leaving");
+        setTimeout(finish, fast ? 470 : 830);
+      }); });
+    }
+    revealWhenReady();
   }
   function finish(){
     alive = false;
     if (host.contains(document.activeElement)) document.activeElement.blur();
     inertEls.forEach(function(el){ el.inert = false; });
-    root.classList.remove("splash-on");
+    root.classList.remove("splash-on", "splash-preparing");
     window.__m2vIntroActive = false;
     window.removeEventListener("wheel", onWheel, true);
     window.removeEventListener("keydown", onKey, true);
